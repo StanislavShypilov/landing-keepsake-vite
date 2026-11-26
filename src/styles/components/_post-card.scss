@@ -1,0 +1,39 @@
+@use '../utils' as *;
+
+.post-card {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+
+  &__picture {
+    flex-shrink: 0;
+  }
+
+  &__img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+
+    @include mq(md) {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  &__meta {
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+
+  &__title {
+    margin: 5px 0;
+    font: 400 16px var(--font-title);
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__link {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+}

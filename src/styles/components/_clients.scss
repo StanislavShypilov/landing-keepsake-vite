@@ -1,0 +1,24 @@
+@use '../utils' as *;
+
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 26px;
+  margin-bottom: 38px;
+
+  &__item {
+    width: 50%;
+    font: 700 21px var(--font-title);
+    text-align: center;
+    color: var(--color-muted);
+
+    @include mq(md) {
+      width: 33.333%;
+    }
+
+    @include mq(lg) {
+      width: 16.666%;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+section#clients.section.container
+  +section-title Clients &amp; kind words
+  .clients
+    each client in clients
+      span.clients__item= client
+  blockquote.testimonial
+    span.testimonial__quote(aria-hidden='true') “
+    p.testimonial__text Working with Keepsake was a wonderful experience. Their creativity, attention to detail and understanding of our vision exceeded expectations.
+    .testimonial__avatar JD
+    strong.testimonial__name Jane Doe
+    small.testimonial__role Creative Director, North Studio
+    .testimonial__dots(aria-label='Slide 1 of 3') ● ○ ○
