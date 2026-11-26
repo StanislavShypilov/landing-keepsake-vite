@@ -1,0 +1,27 @@
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@mixin focus-ring($color: var(--color-teal), $offset: 3px) {
+  outline: 3px solid $color;
+  outline-offset: $offset;
+}
+
+@mixin transition($props...) {
+  transition: $props;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
