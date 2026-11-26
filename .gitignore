@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Temp file
+/notes.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
