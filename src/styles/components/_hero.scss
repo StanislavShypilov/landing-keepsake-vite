@@ -1,0 +1,49 @@
+@use '../utils' as *;
+
+.hero {
+  margin-top: 72px;
+  padding: 88px 0;
+  background: var(--color-bg-light);
+  text-align: center;
+
+  @include mq(md) {
+    padding: 110px 0;
+  }
+
+  @include mq(lg) {
+    padding: 140px 0;
+  }
+
+  &__eyebrow {
+    margin-bottom: 16px;
+    font: 400 13px var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-accent);
+  }
+
+  &__title {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    font: 300 var(--hero-size) / 1.25 var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-text-dark);
+  }
+
+  &__text {
+    max-width: 610px;
+    margin: 0 auto 28px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+}
