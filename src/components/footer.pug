@@ -1,0 +1,33 @@
+footer#contact.footer
+  .container
+    .footer__top
+      .footer__links
+        each column in footerColumns
+          div
+            h2.footer__title= column.title
+            each link in column.links
+              a.footer__link(href=link.href)= link.label
+      form.subscribe(action='#subscribed')
+        h2.footer__title Stay in touch
+        p Subscribe for occasional updates and inspiration.
+        label.subscribe__label(for='email') Email address
+        input#email.subscribe__input(
+          type='email',
+          placeholder='Your email address',
+          required,
+          aria-describedby='email-help'
+        )
+        small#email-help.subscribe__help Please enter a valid email address.
+        label.subscribe__consent
+          input(type='checkbox', required)
+          |
+          | I agree to receive studio updates.
+        +btn('Subscribe', null, 'primary')(type='submit')
+        p#subscribed.subscribe__success(role='status') Thank you for subscribing!
+    .footer__bottom
+      p © 2026 Keepsake. All rights reserved.
+      .footer__social
+        each social in socials
+          a.footer__link(href=social.href, aria-label=social.label)= social.label
+a.back-top(href='#home', aria-label='Back to top')
+  +icon('arrow-up', 22)

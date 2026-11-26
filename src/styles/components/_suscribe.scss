@@ -1,0 +1,70 @@
+@use '../utils' as *;
+
+.subscribe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  @include mq(md) {
+    width: 45%;
+  }
+
+  &__label {
+    @include visually-hidden;
+  }
+
+  &__input {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+
+    &:focus {
+      outline: 2px solid var(--color-teal);
+    }
+
+    &:not(:placeholder-shown):invalid {
+      border-color: var(--color-accent);
+
+      + .subscribe__help {
+        display: block;
+      }
+    }
+  }
+
+  &__help {
+    display: none;
+    color: var(--color-accent);
+  }
+
+  &__consent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+
+    input {
+      accent-color: var(--color-teal);
+    }
+  }
+
+  &__success {
+    display: none;
+    color: var(--color-teal);
+  }
+
+  // Успіх без JS: адреса форми - #subscribed, тож спрацьовує :target
+  &:has(.subscribe__success:target) {
+    .subscribe__input,
+    .subscribe__label,
+    .subscribe__consent,
+    .btn,
+    .subscribe__help {
+      display: none;
+    }
+
+    .subscribe__success {
+      display: block;
+    }
+  }
+}
