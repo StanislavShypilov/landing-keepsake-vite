@@ -1,0 +1,22 @@
+@use '../utils' as *;
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  scroll-padding-top: 85px;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.57;
+  color: var(--color-text);
+}
+
+:focus-visible {
+  @include focus-ring;
+}

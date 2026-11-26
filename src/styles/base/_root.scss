@@ -1,0 +1,38 @@
+@use '../utils' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  --page-gutter: 20px;
+  --section-space: 56px;
+  --hero-size: 26px;
+  --cta-size: 22px;
+  --quote-size: 16px;
+  --stat-size: 38px;
+  --nav-size: 12px;
+
+  @include mq(md) {
+    --page-gutter: 40px;
+    --section-space: 72px;
+    --hero-size: 32px;
+    --cta-size: 24px;
+    --quote-size: 19px;
+    --stat-size: 40px;
+    --nav-size: 13px;
+  }
+
+  @include mq(lg) {
+    --page-gutter: 90px;
+    --section-space: 90px;
+    --hero-size: 40px;
+    --cta-size: 28px;
+    --quote-size: 22px;
+    --stat-size: 48px;
+  }
+}
