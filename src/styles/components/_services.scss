@@ -1,0 +1,11 @@
+@use '../utils' as *;
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px 16px;
+
+  @include mq(lg) {
+    gap: 20px;
+  }
+}

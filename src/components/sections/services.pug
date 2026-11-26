@@ -1,0 +1,9 @@
+section#services.section.container
+  +section-title What do we do
+  .services
+    each service in services
+      article.service
+        span.service__icon
+          +icon(service.icon, 32)
+        h3.service__title= service.title
+        p.service__text= service.text

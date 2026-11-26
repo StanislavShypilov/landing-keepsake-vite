@@ -1,0 +1,5 @@
+section.stats.container(aria-label='Studio statistics')
+  each stat in stats
+    .stats__item
+      strong.stats__value= stat.value
+      span.stats__label= stat.label
