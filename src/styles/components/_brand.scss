@@ -1,0 +1,18 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-logo);
+  font-size: 23px;
+  color: var(--color-text-dark);
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-text-dark);
+    color: var(--color-white);
+  }
+}

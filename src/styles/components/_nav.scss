@@ -1,0 +1,38 @@
+@use '../utils' as *;
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 24px;
+
+  @include mq(md) {
+    display: flex;
+  }
+
+  @include mq(lg) {
+    gap: 32px;
+  }
+
+  &__link {
+    font: 400 var(--nav-size) var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+
+    &--heart {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: var(--color-accent);
+
+      &,
+      &:hover {
+        color: var(--color-white);
+      }
+    }
+  }
+}

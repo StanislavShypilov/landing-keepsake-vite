@@ -1,0 +1,24 @@
+header.site-header
+  .container.site-header__inner
+    a.brand(href='#home', aria-label='Keepsake home')
+      span.brand__mark K
+      | Keepsake
+    nav.nav(aria-label='Main navigation')
+      each item in navItems
+        if item.icon
+          a.nav__link.nav__link--heart(href=item.href, aria-label=item.label)
+            +icon(item.icon)
+        else
+          a.nav__link(href=item.href)= item.label
+    details.mobile-nav
+      summary.mobile-nav__toggle(aria-label='Toggle navigation')
+        span.burger
+      nav.mobile-nav__menu(aria-label='Mobile navigation')
+        each item in navItems
+          unless item.icon
+            a.mobile-nav__link(href=item.href)= item.label
+        +btn('Contact us', '#contact').mobile-nav__btn
+        +btn('Favourites', '#works', 'outline').mobile-nav__btn
+          +icon('heart')
+        p.mobile-nav__text= contact.email
+        p.mobile-nav__text= contact.networks

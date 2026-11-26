@@ -1,0 +1,68 @@
+@use '../utils' as *;
+
+.footer {
+  padding: 50px 0 24px;
+  background: var(--color-footer);
+  color: #c3c3c6;
+
+  &__top {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 34px;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    font: 400 17px var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-white);
+  }
+
+  &__links {
+    display: flex;
+    gap: 40px;
+
+    @include mq(md) {
+      width: 50%;
+    }
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 50%;
+    }
+  }
+
+  &__link:hover {
+    color: var(--color-white);
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid #505054;
+    font-size: 12px;
+    text-align: center;
+
+    @include mq(md) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: 18px;
+  }
+}
