@@ -1,0 +1,17 @@
+mixin picture(name, alt, opts = {})
+  - const { bem = 'picture', widths = [400, 800], sizes = '100vw', width = 800, height = 633, priority = false } = opts;
+  - const dir = '/src/assets/images';
+  - const srcset = (ext) => widths.map((w) => `${dir}/${name}-${w}.${ext} ${w}w`).join(', ');
+  picture(class=`${bem}__picture`)
+    source(type='image/avif', srcset=srcset('avif'), sizes=sizes)
+    source(type='image/webp', srcset=srcset('webp'), sizes=sizes)
+    img(
+      class=`${bem}__img`,
+      src=`${dir}/${name}-${widths[widths.length - 1]}.jpg`,
+      alt=alt,
+      width=width,
+      height=height,
+      decoding='async',
+      loading=priority ? null : 'lazy',
+      fetchpriority=priority ? 'high' : null
+    )

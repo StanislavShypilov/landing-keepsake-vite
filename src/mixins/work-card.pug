@@ -1,0 +1,12 @@
+mixin work-card(work)
+  article.work-card
+    a.work-card__link(href='#contact', aria-label=`View ${work.title}`)
+      +picture(work.image, `Abstract artwork for ${work.title}`, {
+        bem: 'work-card',
+        sizes: '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw',
+      })
+      .work-card__overlay
+        span.work-card__plus(aria-hidden='true') +
+        h3.work-card__title= work.title
+        span.work-card__line
+        p.work-card__category= work.label

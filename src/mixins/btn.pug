@@ -1,0 +1,19 @@
+mixin btn(label, href, variant = 'primary')
+  - let modifier;
+  case variant
+    when 'outline'
+      - modifier = 'btn--outline';
+    when 'primary'
+      - modifier = 'btn--primary';
+    default
+      - modifier = 'btn--primary';
+  if href
+    a.btn(class=modifier, href=href)&attributes(attributes)
+      if block
+        block
+      | #{ label }
+  else
+    button.btn(class=modifier)&attributes(attributes)
+      if block
+        block
+      | #{ label }

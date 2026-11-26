@@ -1,0 +1,14 @@
+mixin post-card(post, i)
+  article.post-card
+    +picture(post.image, `Abstract illustration for journal entry ${i + 1}`, {
+      bem: 'post-card',
+      widths: [150, 300],
+      sizes: '(min-width: 768px) 150px, 96px',
+      width: 300,
+      height: 300,
+    })
+    div
+      p.post-card__meta #{ post.date } / #{ post.category }
+      h3.post-card__title= post.title
+      p= post.text
+      a.post-card__link(href='#contact') Read more →
