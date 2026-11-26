@@ -1,0 +1,50 @@
+@use '../utils' as *;
+
+.works-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  &__item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.72;
+    overflow: hidden;
+
+    &:nth-child(n + 6) {
+      display: none;
+    }
+
+    @include mq(md) {
+      width: calc((100% - 12px) / 2);
+      aspect-ratio: 1 / 0.79;
+
+      &:nth-child(n + 6) {
+        display: block;
+      }
+
+      &:nth-child(n + 9) {
+        display: none;
+      }
+    }
+
+    @include mq(lg) {
+      width: calc((100% - 28px) / 3);
+
+      &:nth-child(n + 9) {
+        display: block;
+      }
+    }
+  }
+}
+
+.works__more {
+  display: flex;
+  width: 100%;
+  max-width: 260px;
+  margin: 28px auto 0;
+
+  @include mq(md) {
+    max-width: 220px;
+  }
+}

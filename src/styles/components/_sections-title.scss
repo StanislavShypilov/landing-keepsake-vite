@@ -1,0 +1,23 @@
+@use '../utils' as *;
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  font: 400 rem(18) var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-text-dark);
+
+  &::after {
+    content: '';
+    width: 16px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  &--light {
+    color: var(--color-bg-light);
+  }
+}

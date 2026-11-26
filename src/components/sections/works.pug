@@ -1,0 +1,19 @@
+section#works.section.container
+  +section-title Our awesome works
+  .portfolio
+    each category, i in categories
+      input.portfolio__radio(
+        type='radio',
+        name='filter',
+        id=`filter-${category.slug}`,
+        value=category.slug,
+        checked=i === 0
+      )
+    .chips
+      each category in categories
+        label.chips__label(for=`filter-${category.slug}`)= category.label
+    ul.works-grid
+      each work in works
+        li.works-grid__item(data-category=work.category)
+          +work-card(work)
+  +btn('Load more works', '#contact', 'outline').works__more

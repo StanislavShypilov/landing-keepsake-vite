@@ -1,0 +1,26 @@
+@use '../utils' as *;
+
+// Фільтр без JavaScript: радіокнопка :checked керує чипсами й сіткою
+.portfolio {
+  &__radio {
+    @include visually-hidden;
+
+    opacity: 0;
+  }
+
+  @each $filter in $filters {
+    &__radio[value='#{$filter}']:checked {
+      ~ .chips .chips__label[for='filter-#{$filter}'] {
+        border-color: var(--color-accent);
+        background: var(--color-accent);
+        color: var(--color-white);
+      }
+
+      @if $filter != all {
+        ~ .works-grid .works-grid__item:not([data-category='#{$filter}']) {
+          display: none;
+        }
+      }
+    }
+  }
+}
