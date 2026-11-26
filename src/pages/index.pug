@@ -1,19 +1,29 @@
 extends ../layouts/main
 
-block fonts
-  include ../includes/fonts
-
 block append meta
   include ../includes/meta
 
+block prepend styles
+  include ../includes/fonts
+
 block data
-  include ../data/data
+  include ../data/nav
+  include ../data/works
+  include ../data/services
+  include ../data/journal
+  include ../data/footer
 
 block header
   include ../components/header
 
 block content
-  include ../components/content
+  include ../components/sections/hero
+  include ../components/sections/works
+  include ../components/sections/cta
+  include ../components/sections/services
+  include ../components/sections/stats
+  include ../components/sections/clients
+  include ../components/sections/journal
 
 block footer
   include ../components/footer
