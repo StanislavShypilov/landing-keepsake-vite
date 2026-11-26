@@ -1,0 +1,12 @@
+.cta {
+  background: var(--color-bg-light);
+  text-align: center;
+
+  &__title {
+    margin-bottom: 24px;
+    font: 300 var(--cta-size) var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-text-dark);
+  }
+}
