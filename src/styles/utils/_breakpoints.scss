@@ -5,7 +5,6 @@ $breakpoints: (
   'lg': 1280px,
 );
 
-// Mobile first
 @mixin mq($name) {
   @media (min-width: map.get($breakpoints, $name)) {
     @content;

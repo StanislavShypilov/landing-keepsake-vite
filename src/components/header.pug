@@ -5,6 +5,7 @@ header.site-header
       | Keepsake
     nav.nav(aria-label='Main navigation')
       each item in navItems
+        //- if / else: пункт з іконкою виглядає інакше, ніж текстовий
         if item.icon
           a.nav__link.nav__link--heart(href=item.href, aria-label=item.label)
             +icon(item.icon)

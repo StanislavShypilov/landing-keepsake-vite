@@ -1,6 +1,5 @@
 @use '../utils' as *;
 
-// Фільтр без JavaScript: радіокнопка :checked керує чипсами й сіткою
 .portfolio {
   &__radio {
     @include visually-hidden;
